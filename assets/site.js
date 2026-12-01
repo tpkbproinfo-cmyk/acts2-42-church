@@ -22,7 +22,7 @@
   }
 
   // Forms open a pre-filled email to the church
-  document.querySelectorAll('form[data-subject]').forEach(function (form) {
+  document.querySelectorAll('form[data-subject]:not([data-send])').forEach(function (form) {
     var note = document.createElement('p');
     note.className = 'form-note';
     note.textContent = es
@@ -50,6 +50,53 @@
         '&body=' + encodeURIComponent(lines.join('\n'));
       window.location.href = href;
     });
+  });
+})();
+
+// Membership inquiry: opens on "Ask about membership" and is emailed to the church
+(function () {
+  var TO = 'engage@acts2-42.church';
+  var wrap = document.getElementById('membership-form');
+  var open = document.getElementById('membership-open');
+  if (!wrap || !open) return;
+  var form = wrap.querySelector('form');
+  function show() {
+    wrap.hidden = false; open.setAttribute('aria-expanded', 'true');
+    wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var first = form.querySelector('input:not([name="_honey"])'); if (first) setTimeout(function () { first.focus({ preventScroll: true }); }, 400);
+  }
+  open.addEventListener('click', function (e) { e.preventDefault(); show(); });
+  if (location.hash === '#membership-form') show();
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var status = form.querySelector('.form-status');
+    var btn = form.querySelector('button[type="submit"]');
+    var data = { _subject: 'Membership inquiry from ' + (form.elements['Full name'].value || 'the website'), _template: 'table', _captcha: 'false' };
+    var lines = [];
+    form.querySelectorAll('input, textarea, select').forEach(function (el) {
+      if (!el.name || el.name === '_honey') return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !el.checked) return;
+      var v = el.type === 'checkbox' ? 'Yes' : (el.value || '').trim();
+      if (!v) return;
+      data[el.name] = v; lines.push(el.name + ': ' + v);
+    });
+    if (form.elements['_honey'].value) return;
+    data._replyto = form.elements['Email'].value;
+    btn.disabled = true; btn.style.opacity = '0.7'; status.style.color = '#3B5566'; status.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/' + TO, {
+      method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data)
+    }).then(function (r) { return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'send failed'); }); })
+      .then(function () {
+        form.innerHTML = '<h2 style="margin: 0; font-family: \'Libre Baskerville\', serif; font-size: 30px">Thank you!</h2>' +
+          '<p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B5566">We received your membership request. A pastor will reach out soon. We’re so glad you want to be part of the Church Acts 2:42 family.</p>';
+        wrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      })
+      .catch(function () {
+        btn.disabled = false; btn.style.opacity = '';
+        status.style.color = '#8A4A22';
+        status.innerHTML = 'We couldn’t send your request just now. <a href="mailto:' + TO + '?subject=' + encodeURIComponent('Membership inquiry') + '&body=' + encodeURIComponent(lines.join('\n')) + '" style="color: #8A4A22; font-weight: 700">Email it to us instead</a>.';
+      });
   });
 })();
 

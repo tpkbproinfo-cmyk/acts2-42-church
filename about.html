@@ -126,13 +126,36 @@ a{color:#2F4858}a:hover{color:#1E3240}
       <div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 12px">
         <h2 style="margin: 0; font-family: 'Libre Baskerville', serif; font-size: 30px">Becoming a member</h2>
         <p style="margin: 0; font-size: 18px; line-height: 1.65; color: #3B5566">Membership is a covenant partnership, a commitment to one another as one body in Christ. Members help nominate and confirm the church’s elders.</p>
-        <div><a href="index.html" style="display: inline-block; text-decoration: none; background: #2F4858; color: #FAF7F2; font-weight: 700; padding: 14px 26px; border-radius: 8px">Ask about membership</a></div>
+        <div><a href="#membership-form" id="membership-open" aria-controls="membership-form" aria-expanded="false" style="display: inline-block; text-decoration: none; background: #2F4858; color: #FAF7F2; font-weight: 700; padding: 14px 26px; border-radius: 8px">Ask about membership</a></div>
       </div>
       <ol style="flex: 1 1 380px; margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 14px; font-size: 18px; line-height: 1.55">
         <li><strong>Baptism:</strong> a public profession of faith in Jesus Christ. <a href="baptism.html" style="font-weight: 700">Sign up for baptism</a></li>
         <li><strong>Doctrinal agreement:</strong> affirming our Statement of Faith and the Athanasian Creed.</li>
         <li><strong>Faithful support:</strong> regularly supporting the church through tithes and offerings.</li>
       </ol>
+    </div>
+
+    <div id="membership-form" hidden style="margin-top: 24px; scroll-margin-top: 24px">
+    <form data-send="formsubmit" data-subject="Membership inquiry" style="background: #FFFFFF; border: 1px solid #E3DACB; border-top: 6px solid #C77D4F; border-radius: 16px; padding: 36px; display: flex; flex-direction: column; gap: 22px">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h2 style="margin: 0; font-family: 'Libre Baskerville', serif; font-size: 30px">Ask about membership</h2>
+        <p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B5566">Tell us a little about yourself and a pastor will reach out to talk through next steps. Fields marked * are required.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 16px">
+        <label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Full name *<input type="text" name="Full name" required autocomplete="name" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AE9C; border-radius: 8px; background: #FAF7F2"></label>
+        <label style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Email *<input type="email" name="Email" required autocomplete="email" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AE9C; border-radius: 8px; background: #FAF7F2"></label>
+        <label style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px; font-weight: 600">Phone<input type="tel" name="Phone" autocomplete="tel" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AE9C; border-radius: 8px; background: #FAF7F2"></label>
+      </div>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; margin-bottom: 8px">Best way to reach you</legend><div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 400"><label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="Best way to reach you" value="Email" style="width: 18px; height: 18px; accent-color: #2F4858">Email</label><label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="Best way to reach you" value="Phone call" style="width: 18px; height: 18px; accent-color: #2F4858">Phone call</label><label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="Best way to reach you" value="Text" style="width: 18px; height: 18px; accent-color: #2F4858">Text</label></div></fieldset>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">How long have you been attending Church Acts 2:42?<select name="Attending" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AE9C; border-radius: 8px; background: #FAF7F2; max-width: 360px"><option value="">Choose one</option><option>I haven’t visited yet</option><option>Less than 3 months</option><option>3 to 12 months</option><option>More than a year</option></select></label>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; margin-bottom: 8px">Have you been baptized as a believer?</legend><div style="display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 400"><label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="Baptized" value="Yes" style="width: 18px; height: 18px; accent-color: #2F4858">Yes</label><label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="Baptized" value="No, but I’d like to be" style="width: 18px; height: 18px; accent-color: #2F4858">No, but I’d like to be</label><label style="display: flex; align-items: center; gap: 8px"><input type="radio" name="Baptized" value="Not sure" style="width: 18px; height: 18px; accent-color: #2F4858">Not sure</label></div></fieldset>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px"><legend style="font-weight: 700; margin-bottom: 8px">Next steps</legend><label style="display: flex; align-items: flex-start; gap: 10px; font-weight: 400"><input type="checkbox" name="Read the Statement of Faith and Athanasian Creed" value="Yes" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #2F4858; flex: none">I’ve read the Statement of Faith and the Athanasian Creed</label><label style="display: flex; align-items: flex-start; gap: 10px; font-weight: 400"><input type="checkbox" name="Would like to go over the beliefs with a pastor" value="Yes" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #2F4858; flex: none">I’d like to go over our beliefs with a pastor</label><label style="display: flex; align-items: flex-start; gap: 10px; font-weight: 400"><input type="checkbox" name="Interested in a membership class" value="Yes" style="width: 18px; height: 18px; margin-top: 3px; accent-color: #2F4858; flex: none">I’m interested in a membership class</label></fieldset>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Others in your household who are also interested<input type="text" name="Household members interested" placeholder="Names (optional)" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AE9C; border-radius: 8px; background: #FAF7F2"></label>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 600">Questions or anything you’d like us to know<textarea name="Questions" rows="4" style="font: inherit; font-weight: 400; padding: 12px 14px; border: 1px solid #B9AE9C; border-radius: 8px; background: #FAF7F2"></textarea></label>
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px">
+      <button type="submit" style="align-self: flex-start; font: inherit; font-weight: 700; background: #2F4858; color: #FAF7F2; border: 0; padding: 15px 30px; border-radius: 8px; cursor: pointer">Send my request</button>
+      <p class="form-status" role="status" aria-live="polite" style="margin: 0; font-size: 16px; color: #3B5566"></p>
+    </form>
     </div>
   </section>
 
@@ -182,6 +205,6 @@ a{color:#2F4858}a:hover{color:#1E3240}
     <div style="max-width: 1200px; margin: 0 auto; padding: 16px 24px 28px; border-top: 1px solid #3B5566; font-size: 14px; color: #C9D3DB">© 2026 Church Acts 2-42 Corp, a Florida not-for-profit corporation. All rights reserved. · <a href="privacy.html" style="color: #E8D9BF">Privacy Policy</a></div>
   </footer>
 </div>
-<script src="assets/site.js"></script>
+<script src="assets/site.js?v=membership1"></script>
 </body>
 </html>
